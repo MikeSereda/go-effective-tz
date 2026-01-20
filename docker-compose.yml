@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+    app:
+        build: .
+        container_name: go_app
+        ports:
+            - "8081:8080"
+        env_file:
+            - .env
+        volumes:
+            - ./logs:/logs
+        depends_on:
+            postgres:
+                condition: service_healthy
+
+    postgres:
+        image: postgres:16-alpine
+        container_name: postgres_db
+        env_file:
+            - .env
+        ports:
+            - "5430:5432"
+        volumes:
+            - ${PGDATA_DIR}:/var/lib/postgresql/data
+        healthcheck:
+            test:
+                [
+                    "CMD-SHELL",
+                    "pg_isready -h localhost -U ${DB_USER} -d ${DB_NAME}",
+                ]
+            interval: 2s
+            timeout: 2s
+            retries: 10
+volumes:
+    pg_data:

@@ -1,0 +1,9 @@
+.env
+.myinit.sql
+.vscode
+.git
+app
+Dockerfile
+pgdata
+.dockerignore
+docker-compose.yml
